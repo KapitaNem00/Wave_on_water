@@ -27,7 +27,7 @@ while(i<700):
     data.append(i)
 
 levels = np.array(x) / 1000
-fit = np.polyfit(x, y, 3)
+fit = np.polyfit(x, y, 1)
 fun = np.poly1d(fit)
 
 plt.scatter(x, y, color='blue', label='Данные')
