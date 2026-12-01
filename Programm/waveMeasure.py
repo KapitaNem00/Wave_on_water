@@ -4,7 +4,7 @@ from driver import MCP3021
 
 duration = 15 # секунд записи (калибровка: 10)
 waitDoor = True # False — для калибровки
-filename = "Data/test.txt" # калибровка: "data/calibration/60 mm.txt"
+filename = "Data/30mm.txt" # калибровка: "data/calibration/60 mm.txt"
 doorPin = 15
 closedLevel = 1 # дверца закрыта — на входе 1
 
