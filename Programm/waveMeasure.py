@@ -27,11 +27,13 @@ try:
             pass
     else:
         print("Запись без ожидания дверцы")
-        samples = []
-        start = time.time()
+        
+    samples = []
+    start = time.time()
     while time.time() - start < duration:
         samples.append(adc.get_number())
     finish = time.time()
+    
     print("Отсчётов: {}, частота {:.0f} Гц".format(len(samples), len(samples) / (finish - start)))
     save(samples, start, finish, filename)
     print("Сохранено в", filename)
