@@ -4,6 +4,7 @@ import time
 class MCP3021:
     def __init__(self, dynamic_range, verbose = False):
         self.bus = smbus.SMBus(1)
+        time.sleep(1)
         self.dynamic_range = dynamic_range
         self.address = 0x4D
         self.verbose = verbose
@@ -16,9 +17,11 @@ class MCP3021:
         lower_data_byte = data >> 8
         upper_data_byte = data & 0xFF
         number = (upper_data_byte << 6) | (lower_data_byte >> 2)
+        '''
         if self.verbose:
             print(f"Принятые данные: {data}, Старший байт: {upper_data_byte:x}, Младший байт: {lower_data_byte:x}, Число: {number}")
-        time.sleep(0.0001)
+        '''
+        time.sleep(0.01)
         return number
     def get_voltage(self):
         return(self.get_number()/1024*self.dynamic_range)

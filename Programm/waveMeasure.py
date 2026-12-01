@@ -1,6 +1,6 @@
 import time
 import RPi.GPIO as GPIO
-from mcp3021_driver import MCP3021
+from driver import MCP3021
 
 duration = 15 # секунд записи (калибровка: 10)
 waitDoor = True # False — для калибровки
@@ -16,7 +16,7 @@ def save(samples, start, finish, filename):
         for sample in samples:
             outfile.write("{}\n".format(sample))
 
-adc = MCP3021(5.0)
+adc = MCP3021(5.0, True)
 GPIO.setmode(GPIO.BCM)
 GPIO.setup(doorPin, GPIO.IN, pull_up_down=GPIO.PUD_DOWN)
 
